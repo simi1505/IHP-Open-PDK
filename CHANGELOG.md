@@ -108,6 +108,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout DRC: removed irrelevant off-grid checks ([#1025](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1025))
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout DRC: `AFil.c`, `AFil.d`, `AFil.j`, `GFil.e` and `AFil.e` (`ihp-sg13g2` only) also flag filler that overlaps or crosses the shapes it must keep away from, and filler without any of the blocks it needs. `EXTBlock` of `ihp-sg13cmos5l` is checked for grid and angles. Some layouts may get new errors
 - KLayout DRC: `latchUp` flag set to true by default
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout DRC: the recommended rule `Pad.eR` is new. In the maximal deck the pad rules also cover solder bump and copper pillar pads, `Pad.d` and `Pad.d1R` report overlaps, `Pad.gR` (`ihp-sg13g2` only) reports TopVia2 outside TopMetal1, `Pad.jR` knows resistors, diodes and bipolar transistors, and `ihp-sg13cmos5l` checks `Pad.kR`. Some layouts may get new errors.
 - KLayout DRC: JSON-based override of defaults ([#900](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/900))
 - KLayout DRC: `ihp-sg13cmos5l`: the main, maximal, antenna and density decks run about twice as fast on a filled chip, with the same results
 - KLayout LVS: via handling refactored to support `cmos5l_ihp` ([#1039](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1039))
