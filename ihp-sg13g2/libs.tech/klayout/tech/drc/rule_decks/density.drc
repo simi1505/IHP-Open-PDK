@@ -323,7 +323,7 @@ end
 #
 # This keeps the information close to each corresponding window in Marker DB
 # (instead of requiring users to manually correlate entries from the log file).
-def output_local_density_violations(report_channel, logger, rule_name, rule_description, violating_windows, material_layer, chip_layer, limit_ratio, mode)
+def output_local_density_violations(report_channel, logger, rule_name, rule_description, violating_windows, material_layer, limit_ratio, mode)
   violation_markers = violating_windows.count
   return if violation_markers.zero?
 
@@ -342,20 +342,19 @@ def output_local_density_violations(report_channel, logger, rule_name, rule_desc
 
     seen_windows[window_key] = true
 
-    # Rebuild this violating window as a layer and clip it to chip boundary.
+    # Rebuild this violating window as a layer. with_density takes the whole
+    # window, so do not clip it: prBoundary may exist only in some blocks.
     window_layer = DRC::DRCLayer::new(engine, RBA::Region::new(window_polygon.to_itype(engine.dbu)))
-    window_inside_chip = window_layer.and(chip_layer)
-    window_area = window_inside_chip.area
-    next if window_area <= 0.0
+    window_area = window_layer.area
 
-    material_inside = material_layer.and(window_inside_chip)
+    material_inside = material_layer.and(window_layer)
     material_area = material_inside.area
     ratio = material_area / window_area
 
     # with_density also selects a window exactly at the limit. Compare the
     # areas as whole numbers of dbu^2, so that no small deviation gets lost.
     limit = Rational(limit_ratio.to_s)
-    excess = material_inside.data.area * limit.denominator - window_inside_chip.data.area * limit.numerator
+    excess = material_inside.data.area * limit.denominator - window_layer.data.area * limit.numerator
     next if mode == :min ? excess >= 0 : excess <= 0
 
     ratio_gap =
@@ -728,7 +727,6 @@ output_local_density_violations(report_channel,
                                 "5.6. AFil.g2: Min. Activ coverage ratio for any #{afil_g_w} x #{afil_g_w} µm2 chip area [%]: #{format_percent(afil_g2_val)}.",
                                 afilg2_min,
                                 activ,
-                                chip_for_density,
                                 afil_g2_val,
                                 :min)
 afilg2_min.forget
@@ -748,7 +746,6 @@ output_local_density_violations(report_channel,
                                 "5.6. AFil.g3: Max. Activ coverage ratio for any #{afil_g_w} x #{afil_g_w} µm2 chip area [%]: #{format_percent(afil_g3_val)}.",
                                 afilg3_max,
                                 activ,
-                                chip_for_density,
                                 afil_g3_val,
                                 :max)
 afilg3_max.forget
@@ -912,7 +909,6 @@ mets_lay.each_with_index do |met_lay, index|
                                   "5.18. M#{metalfiller_no}Fil.h: Min. Metal#{metalfiller_no} and Metal#{metalfiller_no}:filler coverage ratio for any #{mfil_h_w} x #{mfil_h_w} µm2 chip area [%]: #{format_percent(mfil_h_val)}",
                                   mfilh_min,
                                   met_lay,
-                                  chip_for_density,
                                   mfil_h_val,
                                   :min)
   mfilh_min.forget
@@ -930,7 +926,6 @@ mets_lay.each_with_index do |met_lay, index|
                                   "5.18. M#{metalfiller_no}Fil.k: Max. Metal#{metalfiller_no} and Metal#{metalfiller_no}:filler coverage ratio for any #{mfil_h_w} x #{mfil_h_w} µm2 chip area [%]: #{format_percent(mfil_k_val)}.",
                                   mfilk_max,
                                   met_lay,
-                                  chip_for_density,
                                   mfil_k_val,
                                   :max)
   mfilk_max.forget
