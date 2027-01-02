@@ -31,6 +31,8 @@ import pya
 SCRIPT = os.path.join(pdk_dir, "libs.tech/klayout/tech/scripts/bondpad.py")  # noqa: F821
 TECH = os.path.basename(os.path.normpath(pdk_dir)).removeprefix("ihp-")  # noqa: F821
 LAYERS = {"Metal1": 8, "Metal2": 10, "Metal3": 30, "Metal4": 50, "TopMetal1": 126}
+# A circle has a corner at each side, so a pin inside its metal ends just before the side
+PIN_GAP = 250
 
 
 def read_lef(path):
@@ -70,6 +72,8 @@ def check(work_dir, shape, diameter):
         errors.append(f"GDS {top.bbox()} and LEF size {size} differ")
     if set(pin) != {"TopMetal1"}:
         errors.append(f"pin on {sorted(pin)}")
+    elif not top.bbox().inside(pin["TopMetal1"].bbox().enlarged(PIN_GAP, PIN_GAP)):
+        errors.append("pin ends before the sides of the pad")
     for name, number in LAYERS.items():
         metal = pya.Region(top.begin_shapes_rec(layout.layer(number, 0)))
         if not (pin.get(name, pya.Region()) - metal).is_empty():

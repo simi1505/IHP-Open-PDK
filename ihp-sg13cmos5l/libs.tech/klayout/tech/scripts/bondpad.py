@@ -67,10 +67,12 @@ def generate_lef(cell_name: str, width: float, height: float, shape: str, lef_pa
     # The rectangles must stay inside the metal, the corners of an octagon and a circle are cut.
     octagon = (1 - 1 / (math.sqrt(2) + 1)) / 2
     circle = (1 - 1 / math.sqrt(2)) / 2
+    # Corners of the circle next to its rightmost and topmost one, it is drawn with 64 corners
+    near, far = (1 - math.cos(math.pi / 32)) / 2, (1 - math.sin(math.pi / 32)) / 2
     pin_insets = {
         'square': [(0.0, 0.0)],
         'octagon': [(octagon, 0.0), (0.0, octagon)],
-        'circle': [(circle, circle)],
+        'circle': [(circle, circle), (near, far), (far, near)],
     }
 
     # Create directory

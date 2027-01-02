@@ -285,11 +285,14 @@ style  sg13g2 variants ()
  labels DIFFMASK
 
  # Antenna diodes are the same device with and without thick oxide.
- # Keep the oxide as a mask hint, so that it is written back to GDS.
+ # If a cell has a diode under its thick oxide, keep the nearby oxide as the
+ # mask hint DIODEOX. GDS output uses it only around the diodes.
  templayer hvdiodearea DIODE
  and-not schottkyarea
  and THKOX,hvcheck
- mask-hints THKOX
+ grow 10000000
+ and THKOX,hvcheck
+ mask-hints DIODEOX
 
  layer ndiode DIFF
  and-not NSDBLOCK

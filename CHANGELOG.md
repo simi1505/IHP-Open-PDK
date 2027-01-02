@@ -108,6 +108,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout DRC: removed irrelevant off-grid checks ([#1025](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1025))
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout DRC: `AFil.c`, `AFil.d`, `AFil.j`, `GFil.e` and `AFil.e` (`ihp-sg13g2` only) also flag filler that overlaps or crosses the shapes it must keep away from, and filler without any of the blocks it needs. `EXTBlock` of `ihp-sg13cmos5l` is checked for grid and angles. Some layouts may get new errors
 - KLayout DRC: `latchUp` flag set to true by default
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout DRC: the recommended rule `Pad.eR` is new. In the maximal deck the pad rules also cover solder bump and copper pillar pads, `Pad.d` and `Pad.d1R` report overlaps, `Pad.gR` (`ihp-sg13g2` only) reports TopVia2 outside TopMetal1, `Pad.jR` knows resistors, diodes and bipolar transistors, and `ihp-sg13cmos5l` checks `Pad.kR`. Some layouts may get new errors.
 - KLayout DRC: JSON-based override of defaults ([#900](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/900))
 - KLayout DRC: `ihp-sg13cmos5l`: the main, maximal, antenna and density decks run about twice as fast on a filled chip, with the same results
 - KLayout LVS: via handling refactored to support `cmos5l_ihp` ([#1039](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1039))
@@ -133,7 +134,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout version centralized in `versions.txt` ([#983](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/983))
 - KLayout DRC of `ihp-sg13g2` and `ihp-sg13cmos5l`: `V1.c`, `V2.c` to `V4.c` (`ihp-sg13cmos5l`: to `V3.c`) and `CntB.h1` also report the part of a cut outside its metal, `Cnt.c` and `Cnt.d` the part of a contact that lies partly on Activ or GatPoly
 - KLayout PCells: tech association fix ([#930](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/930), [#943](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/943))
-- `ihp-sg13g2`, `ihp-sg13cmos5l`: Xschem: resistance of `ptap1_ring` and `ntap1_ring`, both plugins in the Xyce command of the `ihp-sg13cmos5l` start page
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: Xschem: resistance of `ptap1_ring` and `ntap1_ring`, resistor plugin in the Xyce command of the start pages and of `mc_res_op`
 - Xschem path: appended `xschem/` to `XSCHEM_LIBRARY_PATH`
 - Qucs-S: individual XMLs for standard cells ([#904](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/904))
 - Xschem: improved evaluation precision ([#907](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/907))
@@ -210,7 +211,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 #### Extraction / Magic
 - `ihp-sg13g2`: Magic DRC no longer checks `MIM.i`, which the layout rules removed in Rev. 0.2 ([#376](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/376), [#1342](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1342))
 - `ihp-sg13g2`: Magic DRC: fixed false-positive `illegal_type_in_npn` violation on `npn13G2L` and `npn13G2V` right collector fingers
-- `ihp-sg13g2`, `ihp-sg13cmos5l`: Magic: `dantenna` and `dpantenna` under `ThickGateOx` are now read from GDS. Before, their diffusion was dropped, so the devices were missing in the extracted netlist
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: Magic: `dantenna` and `dpantenna` under `ThickGateOx` of the same cell are now read from GDS. Before, their diffusion was dropped, so the devices were missing in the extracted netlist
 - Magic: fixed `cap_rfcmim` missing substrate terminal extraction ([#1111](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1111))
 - Magic: corrected metal surround around `contbar` contacts in resistors; simplified `Cntb` DRC checks ([#973](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/973))
 - `ihp-sg13g2`: Magic: the emitter of `npn13G2` is now connected to the Metal1 above it instead of ending in a floating net ([#994](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/994))
@@ -243,10 +244,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 #### Digital libraries
 
-- `ihp-sg13g2`, `ihp-sg13cmos5l`: IO Liberty: `sg13*_IOPadAnalog` no longer has the placeholder timing arc of 1000 ns in the six corner files, so a chip with an analog pad has no false setup violation
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: IO Liberty: `sg13*_IOPadAnalog` no longer has the placeholder timing arc of 1000 ns in the six corner files, so this arc causes no false setup violation in a chip with an analog pad
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: standard cell LEF: `VDD` and `VSS` of `sg13*_sdfbbp_1` are `INOUT` like in all other cells
 - `ihp-sg13g2`: SRAM Verilog: the 30 macro files can be read by Yosys, because synthesis takes the model without the specify block
-- `ihp-sg13g2`, `ihp-sg13cmos5l`: standard cell Verilog: flip-flops, latches and clock gates work in Verilator (with `-Wno-BLKANDNBLK`), which ignores the timing checks that drive their delayed nets
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: standard cell Verilog: the 12 flip-flops and latches with a reset and no set give the right outputs in Verilator (with `-Wno-BLKANDNBLK`), which ignores the `$recrem` check that drives their delayed reset
 
 #### Simulation / Tests
 - `ihp-sg13g2`: ngspice: `m` of the `npn13G2`, `npn13G2l` and `npn13G2v` subcircuits (also `_5t`) now reaches the VBIC transistor and the substrate network. Before, it only reduced the mismatch and the device current stayed that of one transistor ([#1454](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1454))

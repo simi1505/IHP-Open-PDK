@@ -229,6 +229,15 @@ test-IO-powercuts: env
 	  python3 $(TOP_DIR)/ihp-common/libs.qa/io/io_powercuts.py --check $(PDK_DIR))
 
 #=================================
+# ---- test-DRC-maximal-pad ----
+#=================================
+
+# run_regression.py leaves the maximal deck out.
+.PHONY: test-DRC-maximal-pad
+test-DRC-maximal-pad: env
+	@. $(VENV); python3 "$(TOP_DIR)/ihp-common/tests/klayout_drc_maximal_pad_test.py" "$(PDK_DIR)"
+
+#=================================
 # --------- test-SRAM ------------
 #=================================
 
@@ -274,6 +283,7 @@ help::
 	@echo "... test-pycell-pins           (Check PCell pin geometry and connectivity     )"
 	@echo "... test-IO-views              (Check cells and pins across the IO views      )"
 	@echo "... test-IO-powercuts          (Check the IO power cuts against the fillers   )"
+	@echo "... test-DRC-maximal-pad       (Run tests for pad rules, maximal DRC deck     )"
 	@echo "... test-SRAM                  (Validate SRAM views and Verilog models        )"
 	@echo "... test-bondpad-LEF           (Check the bondpad LEF against its GDS         )"
 

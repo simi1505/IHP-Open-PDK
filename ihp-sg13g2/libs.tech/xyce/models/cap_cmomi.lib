@@ -17,6 +17,10 @@
 * of a netlist with the same name. The Xschem symbol writes the number.
 * subblock and mm_ok have no effect on the model.
 * There is no corner and no mismatch model.
+*
+* AC runs of netlists with 5000 unknowns or more need this line, the default
+* solver of Xyce 7.10 can give a wrong loss there:
+*   .options linsol-ac type=klu
 *******************************************************************************
 
 .subckt cap_cmomi PLUS MINUS w=5e-6 l=5e-6 mmin=1 mmax=5 feed=2 subblock=0 mm_ok=1 m=1
