@@ -329,7 +329,8 @@ templates = [
             },
             {
                 "name": "feed",
-                "type": "string",
+                "type": "choice",
+                "choices": ["none", "same", "double"],
             },
         ],
         "default_params": {"w": "5.0e-6", "l": "5.0e-6", "mmin": 1, "mmax": 5, "feed": "double"},

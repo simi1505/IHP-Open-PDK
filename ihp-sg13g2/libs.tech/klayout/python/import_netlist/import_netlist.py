@@ -279,6 +279,12 @@ def ihp130_import_netlist():
                     if param["type"] == "string":
                         parsed_value = parse_si_value(match.group(param['name']))
                         params[param['name']] = parsed_value
+                    if param["type"] == "choice":
+                        # The netlist has the name of the choice or its number
+                        value = match.group(param['name'])
+                        if value.isdigit() and int(value) < len(param['choices']):
+                            value = param['choices'][int(value)]
+                        params[param['name']] = value
                     if param["type"] == "int":
                         if match.group(param['name']) == None:
                             params[param['name']] = 1
