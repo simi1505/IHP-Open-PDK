@@ -210,7 +210,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 #### Extraction / Magic
 - `ihp-sg13g2`: Magic DRC no longer checks `MIM.i`, which the layout rules removed in Rev. 0.2 ([#376](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/376), [#1342](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1342))
 - `ihp-sg13g2`: Magic DRC: fixed false-positive `illegal_type_in_npn` violation on `npn13G2L` and `npn13G2V` right collector fingers
-- `ihp-sg13g2`, `ihp-sg13cmos5l`: Magic: `dantenna` and `dpantenna` under `ThickGateOx` are now read from GDS. Before, their diffusion was dropped, so the devices were missing in the extracted netlist
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: Magic: `dantenna` and `dpantenna` under `ThickGateOx` of the same cell are now read from GDS. Before, their diffusion was dropped, so the devices were missing in the extracted netlist
 - Magic: fixed `cap_rfcmim` missing substrate terminal extraction ([#1111](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1111))
 - Magic: corrected metal surround around `contbar` contacts in resistors; simplified `Cntb` DRC checks ([#973](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/973))
 - `ihp-sg13g2`: Magic: the emitter of `npn13G2` is now connected to the Metal1 above it instead of ending in a floating net ([#994](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/994))
