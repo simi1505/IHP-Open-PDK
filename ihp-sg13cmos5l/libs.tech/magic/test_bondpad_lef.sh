@@ -60,8 +60,9 @@ if [ -z "$SKIP_MAGIC" ]; then
     # Check if GDS file exists
     if [ -f "$OUTPUT_DIR/bondpad_70x70.gds" ]; then
         # Read GDS in Magic and export LEF
-        magic -T "$SCRIPT_DIR/ihp-sg13cmos5l.tech" -noconsole << EOF
+        magic -dnull -noconsole -T "$SCRIPT_DIR/ihp-sg13cmos5l.tech" << EOF
 gds read $OUTPUT_DIR/bondpad_70x70.gds
+load bondpad_70x70
 lef write $OUTPUT_DIR/bondpad_70x70_magic.lef
 quit
 EOF
