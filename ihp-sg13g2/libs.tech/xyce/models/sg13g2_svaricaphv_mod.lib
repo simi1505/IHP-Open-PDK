@@ -26,6 +26,10 @@
 *                        |  |  |  |
 * Needs the plugin Xyce_Plugin_mosvar.so. Xyce has no .if, so the start voltage
 * ic_ has no effect.
+*
+* AC runs of netlists with 5000 unknowns or more need this line, the default
+* solver of Xyce 7.10 can give wrong currents there:
+*   .options linsol-ac type=klu
 
 .subckt sg13_hv_svaricap G1 W G2 bn
 .param l=600e-9  w=3e-6  mm_ok=0  Nx=1  Ny=1  trise=0  ic_=1e10  m=1
